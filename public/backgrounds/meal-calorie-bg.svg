@@ -1,0 +1,48 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E" stop-opacity="0.18"/>
+      <stop offset="0.45" stop-color="#60A5FA" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0.10"/>
+    </linearGradient>
+    <radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1240 120) rotate(135) scale(820 520)">
+      <stop stop-color="#A7F3D0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#A7F3D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280 760) rotate(-35) scale(920 600)">
+      <stop stop-color="#BFDBFE" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#BFDBFE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur1" x="-60" y="-60" width="1720" height="1020" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="p" width="220" height="220" patternUnits="userSpaceOnUse">
+      <!-- bowl -->
+      <path d="M68 98c0 34 27 62 62 62s62-28 62-62" stroke="#0F172A" stroke-opacity="0.08" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M82 98h96" stroke="#0F172A" stroke-opacity="0.08" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- spoon -->
+      <path d="M156 66c6 0 11 5 11 11s-5 11-11 11-11-5-11-11 5-11 11-11Z" stroke="#0F172A" stroke-opacity="0.07" stroke-width="2.3"/>
+      <path d="M148 88l-16 24" stroke="#0F172A" stroke-opacity="0.07" stroke-width="2.3" stroke-linecap="round"/>
+      <!-- sparkle / leaf -->
+      <path d="M60 62c18 2 34 18 36 36-18-2-34-18-36-36Z" stroke="#0F172A" stroke-opacity="0.06" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- calorie ring -->
+      <circle cx="92" cy="150" r="14" stroke="#0F172A" stroke-opacity="0.06" stroke-width="2.2"/>
+      <path d="M92 136v6" stroke="#0F172A" stroke-opacity="0.06" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M92 150l7 7" stroke="#0F172A" stroke-opacity="0.06" stroke-width="2.2" stroke-linecap="round"/>
+    </pattern>
+  </defs>
+
+  <!-- soft gradient base -->
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <g filter="url(#blur1)">
+    <rect width="1600" height="900" fill="url(#r1)"/>
+    <rect width="1600" height="900" fill="url(#r2)"/>
+  </g>
+
+  <!-- subtle pattern layer -->
+  <rect width="1600" height="900" fill="url(#p)" opacity="0.55"/>
+
+  <!-- diagonal soft shapes -->
+  <path d="M-120 740C220 520 520 520 820 640c280 112 520 70 900-80v260H-120V740Z" fill="#0F172A" fill-opacity="0.03"/>
+  <path d="M1600 120C1320 260 1100 320 860 270 580 210 380 80 120 -80h1480v200Z" fill="#0F172A" fill-opacity="0.025"/>
+</svg>

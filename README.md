@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meal Calorie Count Generator — Frontend
 
-## Getting Started
+A Next.js 14+ frontend for the XcelPros Meal Calorie Count Generator. Users can register, log in, and look up calorie and macronutrient data for any dish via the USDA FoodData Central API.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** Next.js 14+ (App Router)
+- **Styling:** Tailwind CSS + shadcn/ui
+- **State:** Zustand (with persist for auth)
+- **Forms:** Zod + react-hook-form
+- **Language:** TypeScript
+
+## Setup
+
+1. **Clone and install:**
+
+   ```bash
+   cd meal-calorie-frontend
+   npm install
+   ```
+
+2. **Environment:**
+
+   Copy `.env.example` to `.env.local`:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Default API base URL: `https://xpcc.devb.zeak.io`
+
+3. **Run dev server:**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000).
+
+## Folder Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx           # Root layout (ThemeProvider, Header)
+│   ├── page.tsx             # Root redirect (login or dashboard)
+│   ├── login/page.tsx
+│   ├── register/page.tsx
+│   ├── dashboard/page.tsx   # Protected — meal history
+│   └── calories/page.tsx    # Protected — lookup form + results
+├── components/
+│   ├── AuthForm.tsx
+│   ├── MealForm.tsx
+│   ├── ResultCard.tsx
+│   ├── MealHistoryTable.tsx
+│   ├── ThemeToggle.tsx
+│   ├── ThemeProvider.tsx
+│   ├── Header.tsx
+│   └── ui/                  # shadcn/ui components
+├── hooks/
+│   └── useAuthGuard.ts
+├── lib/
+│   ├── api.ts
+│   ├── validations.ts
+│   └── utils.ts
+├── stores/
+│   ├── authStore.ts
+│   └── mealStore.ts
+└── types/
+    └── index.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Routes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route       | Purpose              | Auth  |
+|------------|----------------------|-------|
+| `/`        | Redirect to login/dashboard | No  |
+| `/login`   | Login form           | No    |
+| `/register`| Registration form    | No    |
+| `/dashboard` | Welcome + meal history | Yes |
+| `/calories`  | Calorie lookup form + results | Yes |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- User registration and login
+- JWT auth with Zustand persist (localStorage)
+- Calorie lookup with dish name and servings
+- Result card with calories and macronutrients
+- Meal history table (bonus)
+- Dark/light theme toggle
+- Guarded routes via `useAuthGuard`
+- Error handling for 404, 422, 429, 500
+- Rate limit countdown on 429
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deploy to Vercel:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_API_BASE_URL` in your deployment environment.
